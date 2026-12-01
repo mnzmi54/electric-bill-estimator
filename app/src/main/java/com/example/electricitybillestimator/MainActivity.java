@@ -26,6 +26,7 @@ public class MainActivity extends AppCompatActivity {
     private TextView textViewResultRebate;
     private Button buttonCalculate;
     private Button buttonHistory;
+    private Button buttonAbout;
     private DatabaseHelper databaseHelper;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -56,6 +57,12 @@ public class MainActivity extends AppCompatActivity {
                     MainActivity.this,
                     HistoryActivity.class
             );
+            startActivity(intent);
+        });
+        buttonAbout = findViewById(R.id.buttonAbout);
+        buttonAbout.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this,
+                    AboutActivity.class);
             startActivity(intent);
         });
         // Populate month dropdown
